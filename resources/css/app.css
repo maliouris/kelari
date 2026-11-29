@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@plugin "daisyui";
+
+/* Fresh pantry green: day theme (default). */
+@plugin "daisyui/theme" {
+    name: "kelari-day";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #f4f7f1;
+    --color-base-300: #e1e9dc;
+    --color-base-content: #1f2a22;
+    --color-primary: #3f8f5f;
+    --color-primary-content: #ffffff;
+    --color-secondary: #e9a23b;
+    --color-secondary-content: #3a2503;
+    --color-accent: #5b8def;
+    --color-accent-content: #ffffff;
+    --color-neutral: #33413a;
+    --color-neutral-content: #f4f7f1;
+    --color-info: #6aaee0;
+    --color-info-content: #0e2a3d;
+    --color-success: #5cb176;
+    --color-success-content: #0c2e17;
+    --color-warning: #f2b84b;
+    --color-warning-content: #3d2a07;
+    --color-error: #d9604f;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 1rem;
+    --radius-field: 0.75rem;
+    --radius-box: 1rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+    name: "kelari-night";
+    default: false;
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-base-100: #1d2620;
+    --color-base-200: #151c17;
+    --color-base-300: #2b3830;
+    --color-base-content: #e6efe8;
+    --color-primary: #62b884;
+    --color-primary-content: #0b2415;
+    --color-secondary: #f0b45a;
+    --color-secondary-content: #3a2503;
+    --color-accent: #7ea5f5;
+    --color-accent-content: #0c1c3d;
+    --color-neutral: #2b3830;
+    --color-neutral-content: #e6efe8;
+    --color-info: #7cbbe8;
+    --color-info-content: #0e2a3d;
+    --color-success: #6cc088;
+    --color-success-content: #0c2e17;
+    --color-warning: #f5c466;
+    --color-warning-content: #3d2a07;
+    --color-error: #e57868;
+    --color-error-content: #3d0f0f;
+
+    --radius-selector: 1rem;
+    --radius-field: 0.75rem;
+    --radius-box: 1rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme static {
+    --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+}
+
+@source "../../vendor/robsontenorio/mary/src/View/Components/**/*.php";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme=kelari-night], [data-theme=kelari-night] *));
+
+/* Larger base type for one-handed mobile use; everything is rem-based. */
+html {
+    font-size: 18px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Touch targets: btn-sm is used for primary touch actions, keep it ~45px. */
+.btn-sm {
+    --size: 2.5rem;
+}
+
+.btn {
+    font-weight: 700;
+}
+
+.btn:active,
+.card.cursor-pointer:active {
+    transform: scale(0.97);
+}
+
+/* Expiry status tints: .expiry-{expired|soon|ok|none} */
+.expiry-expired { --expiry-color: var(--color-error); }
+.expiry-soon { --expiry-color: var(--color-warning); }
+.expiry-ok { --expiry-color: var(--color-success); }
+.expiry-none { --expiry-color: var(--color-base-300); }
+
+.expiry-bar {
+    border-left: 0.35rem solid var(--expiry-color);
+}
